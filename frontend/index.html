@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Clip-YOLO — Detector de Clips</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- ── Header ── -->
+  <header>
+    <div class="logo">
+      <span class="logo-icon">✂️</span>
+      <span class="logo-text">Clip-YOLO</span>
+    </div>
+    <div id="dataset-badge" class="badge hidden">
+      <span id="badge-count">0</span> muestras
+    </div>
+  </header>
+
+  <!-- ── Step indicators ── -->
+  <div class="steps">
+    <div class="step active" id="step-1"><span class="step-num">1</span> Subir</div>
+    <div class="step" id="step-2"><span class="step-num">2</span> Editar</div>
+    <div class="step" id="step-3"><span class="step-num">3</span> Recortar</div>
+  </div>
+
+  <!-- ── PHASE 1: Upload ── -->
+  <section id="phase-upload" class="phase active">
+    <div class="upload-area" id="drop-zone">
+      <div class="upload-icon">🎬</div>
+      <p class="upload-title">Arrastra tu vídeo aquí</p>
+      <p class="upload-sub">o toca para seleccionar un archivo MP4</p>
+      <input type="file" id="file-input" accept="video/mp4,video/mov,video/avi,video/mkv" />
+      <button class="btn-primary" onclick="document.getElementById('file-input').click()">
+        Seleccionar vídeo
+      </button>
+    </div>
+    <div id="upload-progress" class="progress-area hidden">
+      <div class="spinner"></div>
+      <p id="upload-msg">Subiendo vídeo…</p>
+    </div>
+  </section>
+
+  <!-- ── PHASE 2: Editor ── -->
+  <section id="phase-editor" class="phase hidden">
+    <p class="editor-hint">
+      El rectángulo detectado está en <strong>azul</strong>.<br>
+      Arrastra las esquinas o lados para ajustarlo.
+    </p>
+
+    <div class="canvas-wrapper" id="canvas-wrapper">
+      <canvas id="editor-canvas"></canvas>
+      <!-- Resize handles – injected by JS -->
+    </div>
+
+    <div class="editor-info">
+      <span id="bbox-info">x: — y: — w: — h: —</span>
+      <span id="confidence-badge" class="conf-badge">—</span>
+    </div>
+
+    <div class="editor-controls">
+      <button class="btn-secondary" onclick="resetBbox()">Restablecer</button>
+      <button class="btn-primary" onclick="confirmCrop()">Recortar vídeo →</button>
+    </div>
+  </section>
+
+  <!-- ── PHASE 3: Processing / Done ── -->
+  <section id="phase-done" class="phase hidden">
+    <div id="processing-area">
+      <div class="spinner large"></div>
+      <p id="process-msg">Procesando vídeo…</p>
+    </div>
+    <div id="result-area" class="hidden">
+      <div class="result-icon">✅</div>
+      <h2>¡Clip recortado!</h2>
+      <p id="result-sub"></p>
+      <a id="download-link" class="btn-primary download-btn" download>
+        ⬇ Descargar clip recortado
+      </a>
+      <button class="btn-secondary" onclick="resetApp()">Procesar otro vídeo</button>
+
+      <div class="training-card" id="training-card">
+        <h3>Entrenamiento del modelo</h3>
+        <p id="training-stats">Cargando estadísticas…</p>
+        <button class="btn-train" id="train-btn" onclick="startTraining()">
+          🚀 Entrenar YOLOv11n
+        </button>
+        <div id="training-progress" class="hidden">
+          <div class="spinner small"></div>
+          <p id="training-msg">Entrenando…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Uploads & outputs (user data)
+uploads/
+outputs/
+
+# Dataset images (keep structure, not files)
+dataset/images/train/*.png
+dataset/images/train/*.jpg
+dataset/images/val/*.png
+dataset/images/val/*.jpg
+
+# YOLO model weights (large binary files)
+*.pt
+*.onnx
+*.tflite
+
+# Training runs
+training/runs/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

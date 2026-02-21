@@ -1,0 +1,16 @@
+# Core API
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+
+# Computer Vision / YOLO
+ultralytics>=8.3.0        # includes YOLOv11n (yolo11n.pt)
+opencv-python-headless>=4.9.0
+numpy>=1.26.0
+
+# Dataset YAML management
+pyyaml>=6.0.1
+
+# Optional: GPU acceleration (uncomment if CUDA is available)
+# torch>=2.3.0+cu121
+# torchvision>=0.18.0+cu121

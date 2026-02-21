@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  clip-yolo:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist uploads, outputs and the growing dataset outside the container
+      - ./uploads:/app/uploads
+      - ./outputs:/app/outputs
+      - ./dataset:/app/dataset
+      - ./training/runs:/app/training/runs
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
